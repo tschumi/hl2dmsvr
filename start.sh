@@ -36,7 +36,7 @@ else
     SV_LAN="+sv_lan 1"
 fi
 
-# startup.cfg (defaults) and env.cfg (overrides) are executed once at start, not on map change,
+# startup.cfg (defaults) and env.cfg (overrides) are executed once at start (by init.cfg), not on map change,
 # so changes via rcon persist until restart
 ENV_CFG="/steam/hl2dm/hl2mp/cfg/env.cfg"
 
@@ -56,4 +56,5 @@ cfg_value() {
     [[ -n $MAPCYCLE_FILE ]]  && echo "mapcyclefile \"$(cfg_value "$MAPCYCLE_FILE")\""
 } > "$ENV_CFG"
 
-exec ./srcds_run -game hl2mp $SV_LAN -ip 0.0.0.0 +exec startup.cfg +exec env.cfg +exec server.cfg +map $MAP -maxplayers $MAXPLAYERS
+# server.cfg is executed by the game itself on every map start
+exec ./srcds_run -game hl2mp $SV_LAN -ip 0.0.0.0 +exec init.cfg +map $MAP -maxplayers $MAXPLAYERS
