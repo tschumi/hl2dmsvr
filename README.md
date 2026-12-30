@@ -23,6 +23,8 @@ To run it directly you can use the following command and add as much environment
 docker run -it --rm --net=host -v hl2dm:/steam/hl2dm -e "SV_HOSTNAME=<Name of your Server>" -e "MAP=<map to start with>" dts2k/hl2dmsvr
 ```
 
+The image is also available from the GitHub Container Registry as `ghcr.io/tschumi/hl2dmsvr`.
+
 The game files are not part of the image. On every start the container installs or updates HL2DM via steamcmd into the volume `/steam/hl2dm`, copies the configs and plugins from `dist/` over it and downloads missing maps. The first start therefore takes a while and needs about 5 GB of disk space; later starts only download updates. Keep the volume (`-v hl2dm:/steam/hl2dm`), otherwise the game is downloaded again on every start.
 
 To run it with docker-compose you have to change the environment variables in the docker-compose.yml to your own needs. Example:
